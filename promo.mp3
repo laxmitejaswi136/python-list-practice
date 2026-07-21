@@ -1,0 +1,1285 @@
+
+<script src="https://quge5.com/88/tag.min.js" data-zone="222418" async data-cfasync="false"></script>
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-532PJ8PWEP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-532PJ8PWEP');
+</script>
+
+
+<!-- menu.php -->
+<header class="main-header">
+    <div class="container header-container">
+        
+        <!-- Logo -->
+        <a href="/" class="header-logo">
+            NaaSongs
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav">
+            <ul class="nav-list">
+                <li><a href="/">Home</a></li>
+                <li><a href="/songs/telugu/">Telugu</a></li>
+                <li><a href="/songs/hindi/">Hindi</a></li>
+                <li><a href="/songs/tamil/">Tamil</a></li>
+                <li><a href="/songs/devotional/">Devotional</a></li>
+                <li><a href="/songs/folk/">Folk</a></li>
+            </ul>
+        </nav>
+
+        <!-- Search Bar -->
+        <div class="search-wrapper">
+            <form action="/search.php" method="GET" class="search-form">
+                <input type="text" name="q" placeholder="Search songs..." aria-label="Search" required>
+                <button type="submit" aria-label="Search Button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" aria-label="Toggle Menu" onclick="toggleMobileMenu()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav" id="mobileNav">
+        <ul class="mobile-nav-list">
+            <li><a href="/">Home</a></li>
+            <li><a href="/songs/telugu/">Telugu Songs</a></li>
+            <li><a href="/songs/hindi/">Hindi Songs</a></li>
+            <li><a href="/songs/tamil/">Tamil Songs</a></li>
+            <li><a href="/songs/devotional/">Devotional</a></li>
+            <li><a href="/songs/folk/">Folk Songs</a></li>
+            <!-- Mobile Search duplicate for easier access -->
+            <li class="mobile-search-li">
+                <form action="/search.php" method="GET" class="mobile-search-form">
+                    <input type="text" name="q" placeholder="Search albums or tracks..." required>
+                    <button type="submit">GO</button>
+                </form>
+            </li>
+        </ul>
+    </nav>
+</header>
+  <link rel="icon" type="image/x-icon" href="/images/naasongs.jpg">
+
+<script>
+    function toggleMobileMenu() {
+        var nav = document.getElementById('mobileNav');
+        if (nav.style.display === "block") {
+            nav.style.display = "none";
+        } else {
+            nav.style.display = "block";
+        }
+    }
+</script>
+
+<style>
+/* Import Font - (If not already imported in main CSS) */
+@import url(https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap);
+
+:root {
+    --primary-color: #3498db;
+    --text-dark: #212325;
+    --text-grey: #666;
+    --bg-white: #ffffff;
+    --border-color: #eeeeee;
+}
+
+/* Base Reset for Header */
+.main-header * {
+    font-family: 'Prompt', sans-serif;
+    box-sizing: border-box;
+}
+
+.main-header {
+    background-color: var(--bg-white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky; /* Keeps menu at top */
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.header-container {
+    max-width: 1110px;
+    margin: 0 auto;
+    padding: 0.8rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo Styles */
+.header-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+/* Desktop Nav Styles */
+.desktop-nav {
+    display: block;
+}
+
+.nav-list {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-list li a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.2s;
+}
+
+.nav-list li a:hover {
+    color: var(--primary-color);
+}
+
+/* Search Box Styles */
+.search-wrapper {
+    display: block;
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    background: #f5f5f5;
+    border-radius: 20px;
+    padding: 5px 15px;
+    border: 1px solid transparent;
+    transition: border 0.2s;
+}
+
+.search-form:focus-within {
+    border-color: var(--primary-color);
+    background: #fff;
+}
+
+.search-form input {
+    border: none;
+    background: transparent;
+    outline: none;
+    padding: 5px;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    width: 150px;
+}
+
+.search-form button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-grey);
+    display: flex;
+    align-items: center;
+}
+
+.search-form button:hover {
+    color: var(--primary-color);
+}
+
+/* Mobile Toggle Styles */
+.mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-dark);
+}
+
+/* Mobile Nav Styles */
+.mobile-nav {
+    display: none; /* Hidden by default */
+    background: var(--bg-white);
+    border-top: 1px solid var(--border-color);
+    padding: 10px 0;
+    position: absolute;
+    width: 100%;
+    left: 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.mobile-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mobile-nav-list li {
+    border-bottom: 1px solid #f9f9f9;
+}
+
+.mobile-nav-list li a {
+    display: block;
+    padding: 12px 2rem;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.mobile-nav-list li a:hover {
+    background-color: #f5f5f5;
+    color: var(--primary-color);
+}
+
+/* Mobile Search Specifics */
+.mobile-search-li {
+    padding: 15px 2rem;
+}
+
+.mobile-search-form {
+    display: flex;
+}
+
+.mobile-search-form input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+}
+
+.mobile-search-form button {
+    padding: 10px 15px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* RESPONSIVE BREAKPOINTS */
+@media screen and (max-width: 900px) {
+    .desktop-nav, .search-wrapper {
+        display: none;
+    }
+
+    .mobile-menu-toggle {
+        display: block;
+    }
+    
+    .header-container {
+        padding: 0.8rem 1.5rem;
+    }
+}
+</style><!DOCTYPE html>
+<html lang="telugu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hook Step MP3 Song Download - Mana Shankaravaraprasad Garu (2026) - NaaSongs</title>
+    
+            <link rel="canonical" href="https://naa-songs.in/track/hook-step-mana-shankaravaraprasad-garu-2026-telugu-984489" />
+        <meta name="description" content="Download Hook Step mp3 song from Mana Shankaravaraprasad Garu. Sung by Baba Sehgal, composed by Bheems Ceciroleo. High Quality 320kbps/128kbps free audio.">
+
+        <!-- ## 2026 UNIFIED TRACK SEO SCHEMA ## -->
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://naa-songs.in/track/hook-step-mana-shankaravaraprasad-garu-2026-telugu-984489/#webpage",
+              "url": "https://naa-songs.in/track/hook-step-mana-shankaravaraprasad-garu-2026-telugu-984489",
+              "name": "Hook Step MP3 Song Download - Mana Shankaravaraprasad Garu (2026)",
+              "description": "Download Hook Step mp3 free."
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://naa-songs.in/track/hook-step-mana-shankaravaraprasad-garu-2026-telugu-984489/#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem", "position": 1,
+                  "name": "Home", "item": "https://naa-songs.in/"
+                },
+                {
+                  "@type": "ListItem", "position": 2,
+                  "name": "Mana Shankaravaraprasad Garu", "item": "https://naa-songs.in/album-songs/mana-shankaravaraprasad-garu-2026-telugu-7e4ed5"
+                },
+                {
+                  "@type": "ListItem", "position": 3,
+                  "name": "Hook Step"
+                }
+              ]
+            },
+            {
+              "@type": "MusicRecording",
+              "@id": "https://naa-songs.in/track/hook-step-mana-shankaravaraprasad-garu-2026-telugu-984489/#song",
+              "name": "Hook Step",
+              "image": "/write/uploads/album_covers/mana-shankaravaraprasad-garu-2026-telugu-7e4ed5.jpg",
+              "duration": "PTS",
+              "inAlbum": {
+                "@type": "MusicAlbum",
+                "name": "Mana Shankaravaraprasad Garu"
+              },
+              "byArtist": {
+                "@type": "MusicGroup",
+                "name": "Baba Sehgal"
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://naa-songs.in/track/hook-step-mana-shankaravaraprasad-garu-2026-telugu-984489/#faq",
+              "mainEntity": [
+                {
+                      "@type": "Question",
+                      "name": "Who sang the Hook Step song?",
+                      "acceptedAnswer": { "@type": "Answer", "text": "The song Hook Step is beautifully sung by Baba Sehgal." }
+                    },{
+                      "@type": "Question",
+                      "name": "Which movie/album is Hook Step from?",
+                      "acceptedAnswer": { "@type": "Answer", "text": "The song Hook Step is a track from the album/movie Mana Shankaravaraprasad Garu, released in 2026." }
+                    },{
+                      "@type": "Question",
+                      "name": "Who wrote the lyrics for Hook Step?",
+                      "acceptedAnswer": { "@type": "Answer", "text": "The heartfelt lyrics for Hook Step were penned by Ramajogayya Sastry." }
+                    }              ]
+            }
+          ]
+        }
+        </script>
+    
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/album-page.css">
+    <link rel="stylesheet" href="/css/music-player.css">
+    <link rel="stylesheet" href="/css/indexpage.css">
+    
+    <style>
+        /* BREADCRUMBS */
+        .breadcrumbs { font-size: 14px; margin-bottom: 20px; color: #666; }
+        .breadcrumbs a { color: #0066cc; text-decoration: none; }
+        .breadcrumbs a:hover { text-decoration: underline; }
+
+        .song-page-header-container { text-align: left; margin-bottom: 20px; }
+        .song-page-h1 { font-size: 1.6rem; margin-bottom: 20px; color: #222; text-align: center; font-weight: bold; }
+        
+        /* DATA TABLE FOR SEO SNIPPETS */
+        .song-hero-section { display: flex; gap: 30px; align-items: flex-start; margin: 20px 0; }
+        .song-cover-wrapper img { max-width: 250px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .song-details-table { flex: 1; }
+        .song-details-table table { width: 100%; border-collapse: collapse; }
+        .song-details-table th, .song-details-table td { text-align: left; padding: 10px 0; border-bottom: 1px solid #f5f5f5; }
+        .song-details-table th { width: 30%; color: #555; font-weight: 600; }
+        .song-details-table td { color: #222; }
+
+        /* Action Buttons */
+        .main-actions-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 25px 0; }
+        .action-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 24px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 1rem; cursor: pointer; border: none; transition: background 0.2s; }
+        .play-main-song-btn { background-color: #e74c3c; color: #fff; }
+        .play-main-song-btn:hover { background-color: #c0392b; }
+        .download-main-song-btn { background-color: #27ae60; color: #fff; }
+        .download-main-song-btn:hover { background-color: #2ecc71; }
+        .description-main-song-btn, .lyrics-main-song-btn { background-color: #f0f0f0; color: #333; border: 1px solid #ddd; }
+        .description-main-song-btn:hover, .lyrics-main-song-btn:hover { background-color: #e0e0e0; }
+
+        .collapsible-content { display: none; margin: 15px auto; max-width: 800px; text-align: left; padding: 20px; background: #fff; border-radius: 8px; border: 1px solid #e9ecef; box-shadow: 0 2px 8px rgba(0,0,0,0.05); color: #444; font-size: 1rem; line-height: 1.6; }
+        
+        /* FAQs */
+        .faq-section { margin-top: 40px; background: #f9f9f9; padding: 20px; border-radius: 8px; }
+        .faq-item { margin-bottom: 15px; }
+        .faq-item strong { display: block; font-size: 16px; color: #222; margin-bottom: 5px; }
+        .faq-item p { margin: 0; color: #555; font-size: 15px; }
+
+        @media (max-width: 768px) {
+            .song-hero-section { flex-direction: column; align-items: center; }
+            .song-cover-wrapper img { max-width: 200px; }
+        }
+    </style>
+</head>
+<body data-current-song-index-in-playlist="3">
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4SDH0TB6RP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4SDH0TB6RP');
+    </script>
+
+    <div class="container">
+                    
+            <!-- SEO BREADCRUMBS -->
+            <div class="breadcrumbs">
+                <a href="/">Home</a> &raquo; 
+                <a href="/album-songs/mana-shankaravaraprasad-garu-2026-telugu-7e4ed5">Mana Shankaravaraprasad Garu</a> &raquo; 
+                <span>Hook Step MP3</span>
+            </div>
+
+            <!-- EXACT INTENT H1 -->
+            <h1 class="song-page-h1">
+                Hook Step MP3 Song Download Free
+            </h1>
+
+            <header class="album-header">
+                <div class="song-hero-section">
+                    <div class="song-cover-wrapper">
+                                                    <img src="/write/uploads/album_covers/mana-shankaravaraprasad-garu-2026-telugu-7e4ed5.jpg" alt="Hook Step Poster">
+                                            </div>
+
+                    <!-- SEO DATA TABLE FOR FEATURED SNIPPETS -->
+                    <div class="song-details-table">
+                        <table>
+                            <tbody>
+                                <tr><th>Song Name:</th><td><strong>Hook Step</strong></td></tr>
+                                <tr><th>Movie/Album:</th><td><a href="/album-songs/mana-shankaravaraprasad-garu-2026-telugu-7e4ed5">Mana Shankaravaraprasad Garu (2026)</a></td></tr>
+                                                                <tr><th>Singers:</th><td><a href="/songs/artist/baba-sehgal">Baba Sehgal</a></td></tr>
+                                                                                                <tr><th>Music By:</th><td><a href="/songs/artist/bheems-ceciroleo">Bheems Ceciroleo</a></td></tr>
+                                                                                                <tr><th>Lyricist:</th><td><a href="/songs/artist/ramajogayya-sastry">Ramajogayya Sastry</a></td></tr>
+                                                                                                <tr><th>Quality:</th><td>320kbps / 128kbps</td></tr>
+                                <tr><th>File Size:</th><td>3.83 MB</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ACTION BUTTONS AREA -->
+            <div class="main-actions-container">
+                <button id="mainPlayBtn" class="action-button play-main-song-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="currentColor"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M10 16.5l6-4.5-6-4.5v9zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+                    Listen Online
+                </button>
+
+                <a rel="nofollow" href="/download.php?pageurl=hook-step-mana-shankaravaraprasad-garu-2026-telugu-984489" class="action-button download-main-song-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 0 24 24" width="20px" fill="currentColor"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M19 9h-4V3H9v6H5l7 7 7-7zm-8 2V5h2v6h1.17L12 13.17 9.83 11H11zm-6 7h14v2H5v-2z"/></svg>
+                    Download MP3
+                </a>
+
+                                    <button class="action-button description-main-song-btn" data-collapsible-target="descriptionForThisSong" aria-expanded="false">
+                        Song Info
+                    </button>
+                
+                                    <button class="action-button lyrics-main-song-btn" data-collapsible-target="lyricsForThisSong" aria-expanded="false">
+                        Read Lyrics
+                    </button>
+                            </div>
+
+            <!-- Description Content -->
+                            <div id="descriptionForThisSong" class="collapsible-content">
+                    <h3 style="margin-top:0;">About Hook Step</h3>
+                    <p>Presenting the Lyrical Video of Mega Swag - Hook Step song from Mana<br />
+Shankara Varaprasad Garu featuring Megastar Chiranjeevi<br />
+<br />
+Movie Name: Mana ShankaraVaraPrasad Garu<br />
+Tag line: Pandagaki Vasthunnaru<br />
+<br />
+Cast: Megastar Chiranjeevi, Venkatesh Daggubati, Nayanthara, Catherine Tresa<br />
+<br />
+#ManaShankaraVaraPrasadGaru #ManaShankaraVaraPrasadGaruTrailer #MegastarChiranjeevi #VenkateshDaggubati #Nayanthara #AnilRavipudi #BheemsCeciroleo #SahuGarapati #SushmitaKonidela #Chiranjeevi #ShineScreens #GoldBoxEntertainments #MegaStar157 #MSGTrailer #MSG </p>
+                </div>
+            
+            <!-- Lyrics Content -->
+                             <div id="lyricsForThisSong" class="collapsible-content">
+                    <h3 style="margin-top:0;">Hook Step Lyrics</h3>
+                    <p>Hey Party Kochi Ayyo Parledu antu,<br />
+Nuvvu Pakkana Nilabadithe Em Laabham.<br />
+Edho Doora Graham Alien Laaga,<br />
+Anti Muttanante Entha Paapam.<br />
+<br />
+Hey Etta Kudurutadi,<br />
+Manishannaka Kaasta.<br />
+Kalaposhanantu Lekuthe,<br />
+Adapaadapa Ee Fun-E Lekapothe,<br />
+Maadipodha Neelo Filament-E.<br />
+<br />
+What Is This Break.<br />
+Let’s Do The Vintage Break.<br />
+<br />
+Hook Step Hook Step.<br />
+Hook Step Hook Step.<br />
+Hook Step Hook Step.<br />
+Hook Step Hook Step.<br />
+Hook Step Hook Step.<br />
+Hook Step Hook Step.<br />
+Hook Step Hook Step.<br />
+Hookstep Hookstep.<br />
+<br />
+Hey Evado Choosi Ninnu Edho Antaadani,<br />
+Navvu Kuntaadani Anukooku.<br />
+Mingle Avudaamani Party Kochi,<br />
+Attaa Single Gaane Nuvvu Undipoku.<br />
+<br />
+Hey Kuchipudi Bhale Bhale Bhangra Nu,<br />
+Vachchi Undalsina Pani Ledoy.<br />
+Tochchinattu Nee Kaalu Cheyyi Oopi,<br />
+Entertainment Kummese.<br />
+<br />
+What Is This Pause.<br />
+Let’s Try The Oora Mass.<br />
+<br />
+Hook Step Hook Step.<br />
+Hook Step Hook Step.<br />
+Hook Step Hook Step.<br />
+Hook Step Hook Step.<br />
+Hook Hook Hook Hook Step.</p>
+                </div>
+                        
+            <!-- Song List from Album -->
+                            <h2 class="section-title">All Songs from Mana Shankaravaraprasad Garu</h2>
+                <ol class="song-list" id="songList">
+                                            <li class="song-item "
+                            data-src="/write/uploads/telugu/mana-shankaravaraprasad-garu-2026/sasirekha.mp3"
+                            data-title="Sasirekha"
+                            data-album="Mana Shankaravaraprasad Garu"
+                            data-artist="Bheems Ceciroleo,Madhupriya"
+                            data-pageurl="sasirekha-mana-shankaravaraprasad-garu-2026-telugu-ee0458"
+                            data-album-cover="/write/uploads/album_covers/mana-shankaravaraprasad-garu-2026-telugu-7e4ed5.jpg">
+                            
+                            <div class="song-left-col">
+                                <button class="play-pause-btn-list" aria-label="Play"></button>
+                                <span class="song-number">1.</span>
+                            </div>
+
+                            <div class="song-info-col">
+                                <div class="song-title-row">
+                                    <a href="/track/sasirekha-mana-shankaravaraprasad-garu-2026-telugu-ee0458">
+                                        <h3>Sasirekha MP3</h3>
+                                    </a>
+                                                                    </div>
+                                                                    <div class="song-credits">
+                                        <span class="credit-label">Singers:</span> <a href="/songs/artist/bheems-ceciroleo">Bheems Ceciroleo</a>, <a href="/songs/artist/madhupriya">Madhupriya</a>                                    </div>
+                                                            </div>
+
+                            <div class="song-actions-col">
+                                <a rel="nofollow" href="/track/sasirekha-mana-shankaravaraprasad-garu-2026-telugu-ee0458" class="action-btn info-btn">Download</a>
+                            </div>
+                        </li>
+                                            <li class="song-item "
+                            data-src="/write/uploads/telugu/mana-shankaravaraprasad-garu-2026/mega-victory-mass.mp3"
+                            data-title="Mega Victory Mass"
+                            data-album="Mana Shankaravaraprasad Garu"
+                            data-artist=" Nakash Aziz and Vishal Dadlani"
+                            data-pageurl="mega-victory-mass-mana-shankaravaraprasad-garu-2026-telugu-553837"
+                            data-album-cover="/write/uploads/album_covers/mana-shankaravaraprasad-garu-2026-telugu-7e4ed5.jpg">
+                            
+                            <div class="song-left-col">
+                                <button class="play-pause-btn-list" aria-label="Play"></button>
+                                <span class="song-number">2.</span>
+                            </div>
+
+                            <div class="song-info-col">
+                                <div class="song-title-row">
+                                    <a href="/track/mega-victory-mass-mana-shankaravaraprasad-garu-2026-telugu-553837">
+                                        <h3>Mega Victory Mass MP3</h3>
+                                    </a>
+                                                                    </div>
+                                                                    <div class="song-credits">
+                                        <span class="credit-label">Singers:</span> <a href="/songs/artist/nakash-aziz-and-vishal-dadlani">Nakash Aziz and Vishal Dadlani</a>                                    </div>
+                                                            </div>
+
+                            <div class="song-actions-col">
+                                <a rel="nofollow" href="/track/mega-victory-mass-mana-shankaravaraprasad-garu-2026-telugu-553837" class="action-btn info-btn">Download</a>
+                            </div>
+                        </li>
+                                            <li class="song-item "
+                            data-src="/write/uploads/telugu/mana-shankaravaraprasad-garu-2026/meesaala-pilla.mp3"
+                            data-title="Meesaala Pilla"
+                            data-album="Mana Shankaravaraprasad Garu"
+                            data-artist="Udit Narayan, Shweta Mohan"
+                            data-pageurl="meesaala-pilla-mana-shankaravaraprasad-garu-2026-telugu-4de089"
+                            data-album-cover="/write/uploads/album_covers/mana-shankaravaraprasad-garu-2026-telugu-7e4ed5.jpg">
+                            
+                            <div class="song-left-col">
+                                <button class="play-pause-btn-list" aria-label="Play"></button>
+                                <span class="song-number">3.</span>
+                            </div>
+
+                            <div class="song-info-col">
+                                <div class="song-title-row">
+                                    <a href="/track/meesaala-pilla-mana-shankaravaraprasad-garu-2026-telugu-4de089">
+                                        <h3>Meesaala Pilla MP3</h3>
+                                    </a>
+                                                                    </div>
+                                                                    <div class="song-credits">
+                                        <span class="credit-label">Singers:</span> <a href="/songs/artist/udit-narayan">Udit Narayan</a>, <a href="/songs/artist/shweta-mohan">Shweta Mohan</a>                                    </div>
+                                                            </div>
+
+                            <div class="song-actions-col">
+                                <a rel="nofollow" href="/track/meesaala-pilla-mana-shankaravaraprasad-garu-2026-telugu-4de089" class="action-btn info-btn">Download</a>
+                            </div>
+                        </li>
+                                            <li class="song-item active-song"
+                            data-src="/write/uploads/telugu/mana-shankaravaraprasad-garu-2026/hook-step.mp3"
+                            data-title="Hook Step"
+                            data-album="Mana Shankaravaraprasad Garu"
+                            data-artist="Baba Sehgal"
+                            data-pageurl="hook-step-mana-shankaravaraprasad-garu-2026-telugu-984489"
+                            data-album-cover="/write/uploads/album_covers/mana-shankaravaraprasad-garu-2026-telugu-7e4ed5.jpg">
+                            
+                            <div class="song-left-col">
+                                <button class="play-pause-btn-list" aria-label="Play"></button>
+                                <span class="song-number">4.</span>
+                            </div>
+
+                            <div class="song-info-col">
+                                <div class="song-title-row">
+                                    <a href="/track/hook-step-mana-shankaravaraprasad-garu-2026-telugu-984489">
+                                        <h3>Hook Step MP3</h3>
+                                    </a>
+                                                                    </div>
+                                                                    <div class="song-credits">
+                                        <span class="credit-label">Singers:</span> <a href="/songs/artist/baba-sehgal">Baba Sehgal</a>                                    </div>
+                                                            </div>
+
+                            <div class="song-actions-col">
+                                <a rel="nofollow" href="/track/hook-step-mana-shankaravaraprasad-garu-2026-telugu-984489" class="action-btn info-btn">Download</a>
+                            </div>
+                        </li>
+                                    </ol>
+            
+            <!-- DYNAMIC FAQs SECTION FOR SEO -->
+            <div class="faq-section">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <div class="faq-list">
+                                        <div class="faq-item">
+                        <strong>Q: Who sang the Hook Step song?</strong>
+                        <p>A: The song Hook Step is beautifully sung by Baba Sehgal.</p>
+                    </div>
+                                        <div class="faq-item">
+                        <strong>Q: Which movie/album is Hook Step from?</strong>
+                        <p>A: The song Hook Step is a track from the album/movie Mana Shankaravaraprasad Garu, released in 2026.</p>
+                    </div>
+                                        <div class="faq-item">
+                        <strong>Q: Who wrote the lyrics for Hook Step?</strong>
+                        <p>A: The heartfelt lyrics for Hook Step were penned by Ramajogayya Sastry.</p>
+                    </div>
+                                    </div>
+            </div>
+
+            <!-- Recent Added Songs -->
+            <hr style="margin: 40px 0; border: 0; border-top: 1px solid #ddd;">
+            <h2 class="section-title">Trending Telugu Songs</h2>
+            
+                            <ul class="item-grid">
+                                                                    <li class="grid-item">
+                            <a href="/track/05-jaiye-sajana-dhurandhar-the-revenge-2026-hindi-6282fd" title="Download 05 - jaiye-sajana MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/dhurandhar-the-revenge-2026-hindi-968260.jpg" alt="05 - jaiye-sajana" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">05 - jaiye-sajana</h3>
+                                                                            <p class="grid-item-subtitle">Dhurandhar The Revenge</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/04-destiny-mann-atkeya-dhurandhar-the-revenge-2026-hindi-b69ab5" title="Download 04 - destiny-mann-atkeya MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/dhurandhar-the-revenge-2026-hindi-968260.jpg" alt="04 - destiny-mann-atkeya" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">04 - destiny-mann-atkeya</h3>
+                                                                            <p class="grid-item-subtitle">Dhurandhar The Revenge</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/03-jaan-se-guzarte-hain-dhurandhar-the-revenge-2026-hindi-b43e12" title="Download 03 - jaan-se-guzarte-hain MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/dhurandhar-the-revenge-2026-hindi-968260.jpg" alt="03 - jaan-se-guzarte-hain" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">03 - jaan-se-guzarte-hain</h3>
+                                                                            <p class="grid-item-subtitle">Dhurandhar The Revenge</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/02-main-aur-tu-dhurandhar-the-revenge-2026-hindi-d91555" title="Download 02 - main-aur-tu MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/dhurandhar-the-revenge-2026-hindi-968260.jpg" alt="02 - main-aur-tu" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">02 - main-aur-tu</h3>
+                                                                            <p class="grid-item-subtitle">Dhurandhar The Revenge</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/01-dhurandhar-the-revenge-aari-aari-dhurandhar-the-revenge-2026-hindi-fe0a8e" title="Download 01 - dhurandhar-the-revenge-aari-aari MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/dhurandhar-the-revenge-2026-hindi-968260.jpg" alt="01 - dhurandhar-the-revenge-aari-aari" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">01 - dhurandhar-the-revenge-aari-aari</h3>
+                                                                            <p class="grid-item-subtitle">Dhurandhar The Revenge</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/06-nokkada-nammude-remix-sarvam-maya-2025-malayalam-6bda09" title="Download 06 - nokkada-nammude-remix MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/sarvam-maya-2025-malayalam-b12f71.jpg" alt="06 - nokkada-nammude-remix" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">06 - nokkada-nammude-remix</h3>
+                                                                            <p class="grid-item-subtitle">Sarvam Maya</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/05-nearer-my-god-to-thee-delulu-s-goodbye-sarvam-maya-2025-malayalam-a26339" title="Download 05 - nearer-my-god-to-thee-delulu-s-goodbye MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/sarvam-maya-2025-malayalam-b12f71.jpg" alt="05 - nearer-my-god-to-thee-delulu-s-goodbye" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">05 - nearer-my-god-to-thee-delulu-s-goodbye</h3>
+                                                                            <p class="grid-item-subtitle">Sarvam Maya</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/04-mayajaalame-sarvam-maya-2025-malayalam-b8f401" title="Download 04 - mayajaalame MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/sarvam-maya-2025-malayalam-b12f71.jpg" alt="04 - mayajaalame" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">04 - mayajaalame</h3>
+                                                                            <p class="grid-item-subtitle">Sarvam Maya</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/03-puthu-mazha-sarvam-maya-2025-malayalam-f3f2bf" title="Download 03 - puthu-mazha MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/sarvam-maya-2025-malayalam-b12f71.jpg" alt="03 - puthu-mazha" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">03 - puthu-mazha</h3>
+                                                                            <p class="grid-item-subtitle">Sarvam Maya</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/02-vellarathaaram-sarvam-maya-2025-malayalam-b3e372" title="Download 02 - vellarathaaram MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/sarvam-maya-2025-malayalam-b12f71.jpg" alt="02 - vellarathaaram" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">02 - vellarathaaram</h3>
+                                                                            <p class="grid-item-subtitle">Sarvam Maya</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/01-chiri-thottu-sarvam-maya-2025-malayalam-3c1968" title="Download 01 - chiri-thottu MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/sarvam-maya-2025-malayalam-b12f71.jpg" alt="01 - chiri-thottu" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">01 - chiri-thottu</h3>
+                                                                            <p class="grid-item-subtitle">Sarvam Maya</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/tulasi-tulasi-2026-kannada-8599a0" title="Download Tulasi MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/tulasi-2026-kannada-01a3cc.jpg" alt="Tulasi" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">Tulasi</h3>
+                                                                            <p class="grid-item-subtitle">Tulasi</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/tummedhe-the-girlfriend-2025-telugu-f7d0cc" title="Download Tummedhe MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/the-girlfriend-2025-telugu-5fe499.jpg" alt="Tummedhe" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">Tummedhe</h3>
+                                                                            <p class="grid-item-subtitle">The Girlfriend</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/seethakoka-chiluka-the-girlfriend-2025-telugu-387313" title="Download Seethakoka Chiluka MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/the-girlfriend-2025-telugu-5fe499.jpg" alt="Seethakoka Chiluka" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">Seethakoka Chiluka</h3>
+                                                                            <p class="grid-item-subtitle">The Girlfriend</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/reyi-lolothula-the-girlfriend-2025-telugu-87384a" title="Download Reyi Lolothula MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/the-girlfriend-2025-telugu-5fe499.jpg" alt="Reyi Lolothula" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">Reyi Lolothula</h3>
+                                                                            <p class="grid-item-subtitle">The Girlfriend</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/nadhive-the-girlfriend-2025-telugu-43d827" title="Download Nadhive MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/the-girlfriend-2025-telugu-5fe499.jpg" alt="Nadhive" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">Nadhive</h3>
+                                                                            <p class="grid-item-subtitle">The Girlfriend</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/laayi-le-the-girlfriend-2025-telugu-d60d89" title="Download Laayi Le MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/the-girlfriend-2025-telugu-5fe499.jpg" alt="Laayi Le" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">Laayi Le</h3>
+                                                                            <p class="grid-item-subtitle">The Girlfriend</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/em-jaruguthondhi-the-girlfriend-2025-telugu-501a88" title="Download Em Jaruguthondhi MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/the-girlfriend-2025-telugu-5fe499.jpg" alt="Em Jaruguthondhi" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">Em Jaruguthondhi</h3>
+                                                                            <p class="grid-item-subtitle">The Girlfriend</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/saddha-saddha-gandhi-talks-2026-telugu-d2be1d" title="Download Saddha Saddha MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/gandhi-talks-2026-telugu-b3b629.jpg" alt="Saddha Saddha" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">Saddha Saddha</h3>
+                                                                            <p class="grid-item-subtitle">Gandhi Talks</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/padhe-padhe-gandhi-talks-2026-telugu-37bf65" title="Download Padhe Padhe MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/gandhi-talks-2026-telugu-b3b629.jpg" alt="Padhe Padhe" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">Padhe Padhe</h3>
+                                                                            <p class="grid-item-subtitle">Gandhi Talks</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/kanthi-kiranam-gandhi-talks-2026-telugu-633c66" title="Download Kanthi Kiranam MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/gandhi-talks-2026-telugu-b3b629.jpg" alt="Kanthi Kiranam" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">Kanthi Kiranam</h3>
+                                                                            <p class="grid-item-subtitle">Gandhi Talks</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/23-theme-aa23-aa23-2026-telugu-32b169" title="Download 23 Theme - AA23 MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/aa23-2026-telugu-a1deb0.jpg" alt="23 Theme - AA23" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">23 Theme - AA23</h3>
+                                                                            <p class="grid-item-subtitle">AA23</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/kalyani-kalyani-song-2026-malayalam-dd3a14" title="Download Kalyani MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/kalyani-song-2026-malayalam-0563c8.jpg" alt="Kalyani" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">Kalyani</h3>
+                                                                            <p class="grid-item-subtitle">Kalyani Song</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/singari-dude-2025-telugu-568bf7" title="Download Singari MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/dude-2025-telugu-9a3772.jpg" alt="Singari" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">Singari</h3>
+                                                                            <p class="grid-item-subtitle">Dude</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                                                    <li class="grid-item">
+                            <a href="/track/nee-gunde-lona-dude-2025-telugu-24628d" title="Download Nee Gunde Lona MP3">
+                                <div class="grid-item-cover-link">
+                                                                            <img src="/write/uploads/album_covers/dude-2025-telugu-9a3772.jpg" alt="Nee Gunde Lona" class="grid-item-cover" loading="lazy">
+                                                                    </div>
+                                <div class="grid-item-info">
+                                    <h3 class="grid-item-title">Nee Gunde Lona</h3>
+                                                                            <p class="grid-item-subtitle">Dude</p>
+                                                                    </div>
+                            </a>
+                        </li>
+                                    </ul>
+            
+            </div>
+    
+    <div id="audioPlayerContainer" class="audio-player-container">
+    <div class="player-branding">
+        <div class="brand-main">PADANISA</div>
+        <div class="brand-sub">MUSICAL WORLD</div>
+    </div>
+    <div class="player-content">
+        <div class="track-art-and-info">
+            <div id="player-track-info" class="track-info-player">
+                <span id="now-playing-title" class="player-title">Select a song to play</span>
+                <span id="now-playing-artist" class="player-artist"></span>
+            </div>
+        </div>
+
+        <div class="player-controls-main">
+            <button id="player-prev-btn" class="control-btn prev-btn" aria-label="Previous Track" title="Previous Track">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M6 6h2v12H6V6zm3.5 6l8.5 6V6L9.5 12z"/></svg>
+            </button>
+            <button id="player-play-pause-btn" class="control-btn play-pause-main-btn" aria-label="Play" title="Play">
+                <svg class="icon-play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M10 16.5l6-4.5-6-4.5v9zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+                <svg class="icon-pause" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="display:none;"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M9 16h2V8H9v8zm3-14C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm1-4h2V8h-2v8z"/></svg>
+            </button>
+            <button id="player-next-btn" class="control-btn next-btn" aria-label="Next Track" title="Next Track">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
+        </div>
+
+        <div class="player-progress-and-time">
+             <span id="player-current-time" class="time-display">0:00</span>
+             <input type="range" id="player-progress-bar" class="progress-bar-slider" value="0" min="0" max="100" aria-label="Song progress">
+             <span id="player-duration" class="time-display">0:00</span>
+        </div>
+        
+        <div class="player-options">
+            <button id="player-loop-btn" class="control-btn loop-btn" aria-label="Toggle Loop" title="Toggle Loop">
+                <svg class="icon-loop-none active" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+                <svg class="icon-loop-one" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="display:none;"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4zm-4-2V9h-1l-2 1v1h1.5v4H13z"/></svg>
+                <svg class="icon-loop-all" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="display:none;"><path d="M0 0h24v24H0z" fill="none"/><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4zM17 13H7v-2h10v2zm-2-4H7V7h8v2z"/></svg> <!-- Added Loop All Icon -->
+            </button>
+            <button id="player-lyrics-btn" class="control-btn lyrics-btn" aria-label="Show Lyrics" title="Show/Hide Lyrics">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M14 17H4v2h10v-2zm6-8H4v2h16V9zM4 15h16v-2H4v2zM4 5v2h16V5H4z"/></svg>
+            </button>
+            <button id="player-download-btn" class="control-btn download-btn-player" aria-label="Download Current Song" title="Download Current Song">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            </button>
+             <div class="volume-control-container">
+                <button id="player-volume-btn" class="control-btn volume-toggle-btn" aria-label="Mute/Unmute" title="Mute/Unmute">
+                     <svg class="icon-volume-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                     <svg class="icon-volume-mute" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="display:none;"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+                </button>
+                <input type="range" id="player-volume-bar" class="volume-slider" value="80" min="0" max="100" title="Volume" aria-label="Volume control">
+             </div>
+        </div>
+        <audio id="audioPlayer" preload="metadata"></audio>
+    </div>
+</div>
+
+<div id="lyricsDisplayPanel" class="lyrics-panel">
+    <div class="lyrics-panel-header">
+        <h3 id="lyricsPanelTitle" class="lyrics-title">Lyrics</h3>
+        <button id="closeLyricsPanel" class="close-btn" aria-label="Close Lyrics" title="Close Lyrics Panel">×</button>
+    </div>
+    <div id="lyricsContent" class="lyrics-text-content">
+        <!-- Lyrics will be populated by JS -->
+        <p class="lyrics-placeholder">Play a song to view lyrics.</p>
+    </div>
+</div>    <script src="/js/music-player.js"></script>
+    
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var collapsibles = document.querySelectorAll('[data-collapsible-target]');
+        collapsibles.forEach(function(button) {
+            button.addEventListener('click', function() {
+                var targetId = this.getAttribute('data-collapsible-target');
+                var content = document.getElementById(targetId);
+                if (content) {
+                    var isVisible = content.style.display === 'block';
+                    content.style.display = isVisible ? 'none' : 'block';
+                    this.setAttribute('aria-expanded', !isVisible);
+                }
+            });
+        });
+
+        var mainPlayBtn = document.getElementById('mainPlayBtn');
+        if (mainPlayBtn) {
+            mainPlayBtn.addEventListener('click', function() {
+                var activeSongItem = document.querySelector('.song-item.active-song .play-pause-btn-list');
+                if (activeSongItem) {
+                    activeSongItem.click();
+                } else {
+                    console.log("Player trigger not found.");
+                }
+            });
+        }
+    });
+    </script>
+    
+    <!-- Footer -->
+<footer>
+  <div class="container footerContainer">
+    <div class="footer-nav flex flex-around flex-start flex-g-1">
+      
+      <!-- Column 1: Logo & Description -->
+      <div class="col flex flex-column flex-start flex-g-1">
+        <span class="logo-holder">
+            <a href="/" style="text-decoration:none;">
+                <div class='sitename'>NaaSongs</div>
+            </a>
+        </span>
+        <p class="site-decription">
+          Your ultimate destination for high-quality audio music. Download and stream the latest hits, classic albums, and trending tracks in 320kbps for free.
+        </p>
+        <div class="social-medias flex flex-g-1">
+          <a href="#" class="social-media flex" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+              <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z" />
+            </svg>
+          </a>
+          <a href="#" class="social-media flex" aria-label="Twitter">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-twitter" viewBox="0 0 16 16">
+              <path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Music Categories -->
+      <div class="col flex flex-column flex-g-1 flex-start">
+        <h3 class="col-title">Browse Music</h3>
+        <nav class="col-list">
+          <ul>
+            <li><a href="/songs/telugu/">Telugu Songs</a></li>
+            <li><a href="/songs/hindi/">Hindi Songs</a></li>
+            <li><a href="/songs/tamil/">Tamil Songs</a></li>
+            <li><a href="/songs/devotional/">Devotional</a></li>
+            <li><a href="/songs/folk/">Folk Songs</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Column 3: Years / Collections -->
+      <div class="col flex flex-column flex-g-1 flex-start">
+        <h3 class="col-title">Collections</h3>
+        <nav class="col-list">
+          <ul>
+            <li><a href="/songs/telugu/2026">2026 Telugu Hits</a></li>
+            <li><a href="/songs/telugu/2025">2025 Telugu Hits</a></li>
+            <li><a href="/songs/category/melody">Melody Songs</a></li>
+            <li><a href="/songs/category/bgm">BGM & Ringtones</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Column 4: Legal & Company -->
+      <div class="col flex flex-column flex-g-1 flex-start">
+        <h3 class="col-title">Legal</h3>
+        <nav class="col-list">
+          <ul>
+            <li><a href="/about-naasongs">About Us</a></li>
+            <li><a href="/contact-support">Contact Us</a></li>
+            <li><a href="/DMCA">DMCA / Disclaimer</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms-and-conditions">terms and conditions</a></li>
+            <li><a href="/editorial-policy">Editorial Policy</a></li>
+            <li><a href="/corrections-policy">Corrections Policy</a></li>
+          </ul>
+        </nav>
+      </div>
+      
+    </div>
+    
+    <div class="copyright">© 2026 NaaSongs – All Rights Reserved.</div>
+  </div>
+</footer>
+
+<style>
+@import url(https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;700&display=swap);
+
+/* Scoping footer styles to avoid conflicts */
+footer * {
+  font-family: Prompt, sans-serif;
+  box-sizing: border-box;
+}
+
+:root {
+    --background: white;
+    --color: #212325;
+    --color-2: #444;
+    --color-3: #666;
+    --transition: all 0.25s ease 0s;
+    --primary-color: #3498db; /* Sync with main site color */
+}
+
+/* Container inside footer */
+footer .footerContainer {
+    max-width: 1110px;
+    margin: 0 auto;
+    position: relative;
+    padding: 2rem;
+}
+
+.copyright {
+  padding: 2rem 0 0 0;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--color-3);
+  text-align: center;
+  border-top: 1px solid #eee;
+  margin-top: 1rem;
+}
+
+.footer-nav {
+    padding: 1rem 0;
+}
+
+.footer-nav .col {
+  max-width: 300px;
+  min-width: 200px; /* Ensure columns don't squish too much */
+}
+
+.sitename {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+p.site-decription {
+  color: var(--color-3);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-top: 0.5rem;
+}
+
+.social-medias a {
+  color: var(--color-2);
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.social-medias a:hover {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.social-medias svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-start {
+  align-items: flex-start;
+}
+
+.flex-around {
+  justify-content: space-between; /* Changed from space-around for cleaner look */
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.flex-g-1 {
+  gap: 1rem;
+}
+
+.col {
+  flex: 1;
+}
+
+.col-title {
+    font-size: 1.1rem;
+    color: var(--color-2);
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.col-list ul {
+    padding: 0;
+    margin: 0;
+}
+
+.col-list ul li {
+  list-style: none;
+  margin-bottom: 0.5rem;
+}
+
+.col-list ul li a {
+  text-decoration: none;
+  color: var(--color-3);
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.col-list ul li a:hover,
+.col-list ul li a:focus {
+  color: var(--primary-color);
+  padding-left: 5px; /* Slight movement effect */
+}
+
+@media screen and (max-width: 768px) {
+  .footer-nav {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .flex-start {
+      align-items: center; /* Center align on mobile */
+  }
+
+  .footer-nav .col {
+    width: 100%;
+    margin-bottom: 2rem;
+    max-width: none;
+  }
+}
+</style><script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"a5efcd4c61b848b8897deea07743bf55","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

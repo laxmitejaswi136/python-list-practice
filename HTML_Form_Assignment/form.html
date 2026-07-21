@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        /* Basic CSS Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        form {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+        h2 { color: #333; text-align: center; }
+        
+        /* Block-level elements */
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        
+        /* Inline elements (inputs) */
+        input:not([type="radio"]):not([type="checkbox"]), select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+        
+        .inline-group { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button[type="submit"] { background-color: #28a745; color: white; }
+        button[type="reset"] { background-color: #dc3545; color: white; }
+    </style>
+</head>
+<body>
+
+<form action="#">
+    <h2>User Requirements Form</h2>
+
+    <!-- Text, Password, Email, Tel -->
+    <div class="form-group">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" placeholder="Enter username" required>
+    </div>
+
+    <div class="form-group">
+        <label for="pwd">Password:</label>
+        <input type="password" id="pwd" name="pwd" placeholder="Enter password" required>
+    </div>
+
+    <div class="form-group">
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+    </div>
+
+    <div class="form-group">
+        <label for="phone">Telephone:</label>
+        <input type="tel" id="phone" name="phone" placeholder="123-456-7890">
+    </div>
+
+    <!-- URL, Date, Datetime-local -->
+    <div class="form-group">
+        <label for="url">Portfolio URL:</label>
+        <input type="url" id="url" name="url" placeholder="https://example.com">
+    </div>
+
+    <div class="form-group">
+        <label for="birthday">Date of Birth:</label>
+        <input type="date" id="birthday" name="birthday" required>
+    </div>
+
+    <div class="form-group">
+        <label for="meeting">Preferred Meeting Time:</label>
+        <input type="datetime-local" id="meeting" name="meeting">
+    </div>
+
+    <!-- File Upload -->
+    <div class="form-group">
+        <label for="myfile">Upload Resume:</label>
+        <input type="file" id="myfile" name="myfile">
+    </div>
+
+    <!-- Checkbox and Radio (Demonstrating inline layout) -->
+    <div class="inline-group">
+        <input type="checkbox" id="terms" name="terms" required>
+        <label for="terms">I agree to terms</label>
+    </div>
+
+    <div class="form-group">
+        <label>Gender:</label>
+        <span class="inline-group">
+            <input type="radio" id="m" name="gender" value="male"> <label for="m">Male</label>
+            <input type="radio" id="f" name="gender" value="female"> <label for="f">Female</label>
+        </span>
+    </div>
+
+    <!-- Range and Color Input -->
+    <div class="form-group">
+        <label for="skill">Skill Level (Range):</label>
+        <input type="range" id="skill" name="skill" min="0" max="100">
+    </div>
+
+    <div class="form-group">
+        <label for="favcolor">Theme Preference (Color):</label>
+        <input type="color" id="favcolor" name="favcolor" value="#ff0000">
+    </div>
+
+    <!-- Submit and Reset Buttons -->
+    <div class="buttons">
+        <button type="submit">Submit Assignment</button>
+        <button type="reset">Reset Form</button>
+    </div>
+</form>
+
+</body>
+</html>

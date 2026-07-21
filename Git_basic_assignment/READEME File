@@ -1,0 +1,26 @@
+# Git Basic Assignment
+
+## Project Name
+Git Basic Assignment
+
+## Description
+This project is created to practice basic Git commands.
+
+## Tasks Completed
+- Initialized a Git repository
+- Created README.md file
+- Added project information
+- Committed README.md
+- Modified README.md and committed changes
+- Viewed commit history
+- Created feature/new-feature branch
+- Created new-feature.txt
+- Merged feature branch into main
+- Pushed repository to GitHub
+
+## Technologies Used
+- Git
+- GitHub
+
+## Author
+Tejaswi Singu

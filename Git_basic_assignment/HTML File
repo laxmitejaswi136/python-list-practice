@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Git Basic Assignment</title>
+</head>
+<body>
+
+    <h1>Git Basic Assignment</h1>
+
+    <h2>Student Details</h2>
+    <p><strong>Name:</strong> Tejaswi Singu</p>
+    <p><strong>Course:</strong> 10000 Coders</p>
+
+    <h2>Tasks Completed</h2>
+    <ol>
+        <li>Initialized a Git Repository</li>
+        <li>Created README.md file</li>
+        <li>Added project information</li>
+        <li>Committed README.md</li>
+        <li>Modified README.md and committed changes</li>
+        <li>Viewed commit history</li>
+        <li>Created feature/new-feature branch</li>
+        <li>Created new-feature.txt file</li>
+        <li>Merged feature branch into main</li>
+        <li>Pushed project to GitHub</li>
+    </ol>
+
+    <h2>Git Commands Used</h2>
+    <ul>
+        <li>git init</li>
+        <li>git add .</li>
+        <li>git commit -m "Initial Commit"</li>
+        <li>git branch feature/new-feature</li>
+        <li>git checkout feature/new-feature</li>
+        <li>git merge feature/new-feature</li>
+        <li>git push origin main</li>
+    </ul>
+
+    <h3>Thank You!</h3>
+
+</body>
+</html>

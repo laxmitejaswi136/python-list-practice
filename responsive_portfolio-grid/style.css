@@ -1,0 +1,82 @@
+/* --- Global & Accessibility Resets --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333333;
+    background-color: #f4f4f9;
+}
+
+header, footer {
+    background-color: #1a252f;
+    color: #ffffff;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+/* --- Base Layout: Desktop Grid (3 columns, 2 rows minimum) --- */
+.grid-container {
+    display: grid;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    gap: 1.5rem;
+    
+    /* Configures layout explicitly into 3 columns and at least 2 rows */
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: 
+        "about    skills   proj1"
+        "proj2    proj3    contact";
+}
+
+/* --- Connect Grid Items to Specific Areas --- */
+.grid-item {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid #3498db;
+}
+
+.item-about   { grid-area: about; }
+.item-skills  { grid-area: skills; }
+.item-proj1   { grid-area: proj1; }
+.item-proj2   { grid-area: proj2; }
+.item-proj3   { grid-area: proj3; }
+.item-contact { grid-area: contact; }
+
+.grid-item h2 {
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+}
+
+/* --- Responsive Media Query: Tablet Screens (Max 768px wide) --- */
+@media (max-width: 768px) {
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas: 
+            "about    skills"
+            "proj1    proj2"
+            "proj3    contact";
+    }
+}
+
+/* --- Responsive Media Query: Mobile Screens (Max 480px wide) --- */
+@media (max-width: 480px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "about"
+            "skills"
+            "proj1"
+            "proj2"
+            "proj3"
+            "contact";
+    }
+}
